@@ -1,0 +1,1866 @@
+{
+  "catalog_name": "quickbooks_read_only_catalog",
+  "catalog_version": "2026-04-29-read-complete-2",
+  "scope": {
+    "platforms": [
+      "QuickBooks Desktop qbXML SDK",
+      "QuickBooks Online REST API logical mapping"
+    ],
+    "operation_type": "read",
+    "implemented_default": false,
+    "language": "fa/en"
+  },
+  "counts": {
+    "total_operations": 55,
+    "desktop_or_both": 51,
+    "online_or_both": 49,
+    "implemented_true": 43
+  },
+  "recommended_search": {
+    "strategy": "message_type_classifier -> intent_router -> Tool-RAG over this catalog -> fuzzy rerank -> implemented mapping",
+    "optional_embedding_models": [
+      "intfloat/multilingual-e5-small",
+      "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "BAAI/bge-m3"
+    ]
+  },
+  "operations": [
+    {
+      "tool_id": "qb_company_info_get",
+      "display_name": {
+        "fa": "دریافت اطلاعات شرکت",
+        "en": "Get Company Info"
+      },
+      "category": "Status/Metadata",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "CompanyQueryRq",
+      "REST_endpoint": "GET /companyinfo/{id}",
+      "description": {
+        "fa": [
+          "اطلاعات شرکت",
+          "نام شرکت",
+          "company info"
+        ],
+        "en": "Get Company Info"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_preferences_get",
+      "display_name": {
+        "fa": "دریافت تنظیمات QuickBooks",
+        "en": "Get Preferences"
+      },
+      "category": "Status/Metadata",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "PreferencesQueryRq",
+      "REST_endpoint": "GET /preferences/{id}",
+      "description": {
+        "fa": [
+          "تنظیمات کویک بوکس",
+          "preferences"
+        ],
+        "en": "Get Preferences"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_connection_status",
+      "display_name": {
+        "fa": "بررسی اتصال QuickBooks",
+        "en": "Check QuickBooks Connection"
+      },
+      "category": "Status/Metadata",
+      "operation_type": "read",
+      "platform_availability": "desktop_only",
+      "qbxml_endpoint": null,
+      "REST_endpoint": null,
+      "description": {
+        "fa": [
+          "QuickBooks وصل است؟",
+          "اتصال کویک بوکس"
+        ],
+        "en": "Check QuickBooks Connection"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_exchange_rates_read",
+      "display_name": {
+        "fa": "دریافت نرخ ارزها",
+        "en": "Read Exchange Rates"
+      },
+      "category": "Status/Metadata",
+      "operation_type": "read",
+      "platform_availability": "online_only",
+      "qbxml_endpoint": null,
+      "REST_endpoint": "query ExchangeRate",
+      "description": {
+        "fa": [
+          "نرخ ارز",
+          "exchange rate"
+        ],
+        "en": "Read Exchange Rates"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_customers_read",
+      "display_name": {
+        "fa": "لیست مشتری‌ها",
+        "en": "List Customers"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "CustomerQueryRq",
+      "REST_endpoint": "query Customer",
+      "description": {
+        "fa": [
+          "مشتری‌ها",
+          "لیست مشتری",
+          "چند مشتری داریم",
+          "کسٹمرها"
+        ],
+        "en": "List Customers"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_vendors_read",
+      "display_name": {
+        "fa": "لیست فروشنده‌ها",
+        "en": "List Vendors"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "VendorQueryRq",
+      "REST_endpoint": "query Vendor",
+      "description": {
+        "fa": [
+          "فروشنده‌ها",
+          "وندور",
+          "لیست فروشنده"
+        ],
+        "en": "List Vendors"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_accounts_read",
+      "display_name": {
+        "fa": "لیست حساب‌ها",
+        "en": "List Accounts"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "AccountQueryRq",
+      "REST_endpoint": "query Account",
+      "description": {
+        "fa": [
+          "حساب‌ها",
+          "چارت حساب",
+          "حسابا رو بده"
+        ],
+        "en": "List Accounts"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_items_read",
+      "display_name": {
+        "fa": "لیست آیتم‌ها/کالاها",
+        "en": "List Items"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "ItemQueryRq",
+      "REST_endpoint": "query Item",
+      "description": {
+        "fa": [
+          "کالاها",
+          "آیتم‌ها",
+          "محصولات",
+          "لیست اجناس"
+        ],
+        "en": "List Items"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_inventory_items_read",
+      "display_name": {
+        "fa": "لیست آیتم‌های انبار",
+        "en": "List Inventory Items"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "ItemInventoryQueryRq",
+      "REST_endpoint": "query Item",
+      "description": {
+        "fa": [
+          "موجودی کالاها",
+          "کالاهای انبار",
+          "inventory items"
+        ],
+        "en": "List Inventory Items"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_employees_read",
+      "display_name": {
+        "fa": "لیست کارمندان",
+        "en": "List Employees"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "EmployeeQueryRq",
+      "REST_endpoint": "query Employee",
+      "description": {
+        "fa": [
+          "کارمندان",
+          "لیست کارمند"
+        ],
+        "en": "List Employees"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_classes_read",
+      "display_name": {
+        "fa": "لیست کلاس‌ها",
+        "en": "List Classes"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "ClassQueryRq",
+      "REST_endpoint": "query Class",
+      "description": {
+        "fa": [
+          "کلاس‌ها",
+          "class list"
+        ],
+        "en": "List Classes"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_terms_read",
+      "display_name": {
+        "fa": "لیست شرایط پرداخت",
+        "en": "List Terms"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "TermsQueryRq",
+      "REST_endpoint": "query Term",
+      "description": {
+        "fa": [
+          "شرایط پرداخت",
+          "terms"
+        ],
+        "en": "List Terms"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_payment_methods_read",
+      "display_name": {
+        "fa": "لیست روش‌های پرداخت",
+        "en": "List Payment Methods"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "PaymentMethodQueryRq",
+      "REST_endpoint": "query PaymentMethod",
+      "description": {
+        "fa": [
+          "روش پرداخت",
+          "payment method"
+        ],
+        "en": "List Payment Methods"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_sales_reps_read",
+      "display_name": {
+        "fa": "لیست نمایندگان فروش",
+        "en": "List Sales Reps"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "SalesRepQueryRq",
+      "REST_endpoint": "query SalesRep",
+      "description": {
+        "fa": [
+          "نماینده فروش",
+          "sales rep"
+        ],
+        "en": "List Sales Reps"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_customer_types_read",
+      "display_name": {
+        "fa": "لیست نوع مشتری",
+        "en": "List Customer Types"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "CustomerTypeQueryRq",
+      "REST_endpoint": "query CustomerType",
+      "description": {
+        "fa": [
+          "نوع مشتری",
+          "customer type"
+        ],
+        "en": "List Customer Types"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_vendor_types_read",
+      "display_name": {
+        "fa": "لیست نوع فروشنده",
+        "en": "List Vendor Types"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "desktop_only",
+      "qbxml_endpoint": "VendorTypeQueryRq",
+      "REST_endpoint": null,
+      "description": {
+        "fa": [
+          "نوع فروشنده",
+          "vendor type"
+        ],
+        "en": "List Vendor Types"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_price_levels_read",
+      "display_name": {
+        "fa": "لیست سطح قیمت",
+        "en": "List Price Levels"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "desktop_only",
+      "qbxml_endpoint": "PriceLevelQueryRq",
+      "REST_endpoint": null,
+      "description": {
+        "fa": [
+          "سطح قیمت",
+          "price level"
+        ],
+        "en": "List Price Levels"
+      },
+      "typical_filters": [
+        "NameFilter",
+        "ActiveStatus",
+        "FromModifiedDate",
+        "ToModifiedDate"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_invoices_read",
+      "display_name": {
+        "fa": "خواندن فاکتورها",
+        "en": "List/Read Invoices"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "InvoiceQueryRq",
+      "REST_endpoint": "query Invoice",
+      "description": {
+        "fa": "خواندن فاکتورها",
+        "en": "List/Read Invoices"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "فاکتورها",
+          "فاکتورهای باز",
+          "invoice"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_sales_receipts_read",
+      "display_name": {
+        "fa": "خواندن رسیدهای فروش",
+        "en": "List/Read Sales Receipts"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "SalesReceiptQueryRq",
+      "REST_endpoint": "query SalesReceipt",
+      "description": {
+        "fa": "خواندن رسیدهای فروش",
+        "en": "List/Read Sales Receipts"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "رسید فروش",
+          "sales receipt"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_receive_payments_read",
+      "display_name": {
+        "fa": "خواندن دریافت‌های مشتری",
+        "en": "List/Read Receive Payments"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "ReceivePaymentQueryRq",
+      "REST_endpoint": "query Payment",
+      "description": {
+        "fa": "خواندن دریافت‌های مشتری",
+        "en": "List/Read Receive Payments"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "دریافت پول",
+          "رسید مشتری",
+          "payment list"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_credit_memos_read",
+      "display_name": {
+        "fa": "خواندن Credit Memo",
+        "en": "List/Read Credit Memos"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "CreditMemoQueryRq",
+      "REST_endpoint": "query CreditMemo",
+      "description": {
+        "fa": "خواندن Credit Memo",
+        "en": "List/Read Credit Memos"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "credit memo",
+          "اعتبار مشتری"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_estimates_read",
+      "display_name": {
+        "fa": "خواندن Estimate/Quotation",
+        "en": "List/Read Estimates"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "EstimateQueryRq",
+      "REST_endpoint": "query Estimate",
+      "description": {
+        "fa": "خواندن Estimate/Quotation",
+        "en": "List/Read Estimates"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "پیشنهاد قیمت",
+          "estimate",
+          "quotation"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_sales_orders_read",
+      "display_name": {
+        "fa": "خواندن Sales Orders",
+        "en": "List/Read Sales Orders"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "desktop_only",
+      "qbxml_endpoint": "SalesOrderQueryRq",
+      "REST_endpoint": null,
+      "description": {
+        "fa": "خواندن Sales Orders",
+        "en": "List/Read Sales Orders"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "sales order",
+          "سفارش فروش"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_bills_read",
+      "display_name": {
+        "fa": "خواندن Billها",
+        "en": "List/Read Bills"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "BillQueryRq",
+      "REST_endpoint": "query Bill",
+      "description": {
+        "fa": "خواندن Billها",
+        "en": "List/Read Bills"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "بیل‌ها",
+          "بل‌ها",
+          "بدهی فروشنده"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_bill_payments_read",
+      "display_name": {
+        "fa": "خواندن پرداخت Bill",
+        "en": "List/Read Bill Payments"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "BillPaymentCheckQueryRq",
+      "REST_endpoint": "query BillPayment",
+      "description": {
+        "fa": "خواندن پرداخت Bill",
+        "en": "List/Read Bill Payments"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "پرداخت بیل",
+          "bill payment"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_purchase_orders_read",
+      "display_name": {
+        "fa": "خواندن Purchase Order",
+        "en": "List/Read Purchase Orders"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "PurchaseOrderQueryRq",
+      "REST_endpoint": "query PurchaseOrder",
+      "description": {
+        "fa": "خواندن Purchase Order",
+        "en": "List/Read Purchase Orders"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "سفارش خرید",
+          "purchase order"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_item_receipts_read",
+      "display_name": {
+        "fa": "خواندن Item Receipt",
+        "en": "List/Read Item Receipts"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "desktop_only",
+      "qbxml_endpoint": "ItemReceiptQueryRq",
+      "REST_endpoint": null,
+      "description": {
+        "fa": "خواندن Item Receipt",
+        "en": "List/Read Item Receipts"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "رسید کالا",
+          "item receipt"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_checks_read",
+      "display_name": {
+        "fa": "خواندن Checkها",
+        "en": "List/Read Checks"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "CheckQueryRq",
+      "REST_endpoint": "query Check",
+      "description": {
+        "fa": "خواندن Checkها",
+        "en": "List/Read Checks"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "چک‌ها",
+          "checks"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_deposits_read",
+      "display_name": {
+        "fa": "خواندن Depositها",
+        "en": "List/Read Deposits"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "DepositQueryRq",
+      "REST_endpoint": "query Deposit",
+      "description": {
+        "fa": "خواندن Depositها",
+        "en": "List/Read Deposits"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "واریزی‌ها",
+          "deposit"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_journal_entries_read",
+      "display_name": {
+        "fa": "خواندن Journal Entry",
+        "en": "List/Read Journal Entries"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "JournalEntryQueryRq",
+      "REST_endpoint": "query JournalEntry",
+      "description": {
+        "fa": "خواندن Journal Entry",
+        "en": "List/Read Journal Entries"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "سند حسابداری",
+          "journal"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_transfers_read",
+      "display_name": {
+        "fa": "خواندن Transferها",
+        "en": "List/Read Transfers"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "TransferQueryRq",
+      "REST_endpoint": "query Transfer",
+      "description": {
+        "fa": "خواندن Transferها",
+        "en": "List/Read Transfers"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "انتقالات",
+          "transfer"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_credit_card_charges_read",
+      "display_name": {
+        "fa": "خواندن Credit Card Charge",
+        "en": "List/Read Credit Card Charges"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "CreditCardChargeQueryRq",
+      "REST_endpoint": "query CreditCardCharge",
+      "description": {
+        "fa": "خواندن Credit Card Charge",
+        "en": "List/Read Credit Card Charges"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "خرج کارت اعتباری"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_time_tracking_read",
+      "display_name": {
+        "fa": "خواندن Time Tracking",
+        "en": "List/Read Time Tracking"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "TimeTrackingQueryRq",
+      "REST_endpoint": "query TimeActivity",
+      "description": {
+        "fa": "خواندن Time Tracking",
+        "en": "List/Read Time Tracking"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "زمان کار",
+          "time tracking"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_generic_transactions_read",
+      "display_name": {
+        "fa": "جستجوی عمومی تراکنش‌ها",
+        "en": "Generic Transaction Query"
+      },
+      "category": "Transaction Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "TransactionQueryRq",
+      "REST_endpoint": "query TransactionList",
+      "description": {
+        "fa": "جستجوی عمومی تراکنش‌ها",
+        "en": "Generic Transaction Query"
+      },
+      "typical_filters": [
+        "TxnID",
+        "RefNumber",
+        "DateRangeFilter",
+        "EntityFilter",
+        "AccountFilter",
+        "ModifiedDateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "تراکنش‌ها",
+          "تمام اسناد",
+          "transaction list"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_profit_and_loss_report",
+      "display_name": {
+        "fa": "گزارش سود و زیان",
+        "en": "Profit and Loss Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/ProfitAndLoss",
+      "description": {
+        "fa": "گزارش سود و زیان",
+        "en": "Profit and Loss Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "سود و زیان",
+          "مفاد و ضرر",
+          "P&L"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_balance_sheet_report",
+      "display_name": {
+        "fa": "بیلنس شیت",
+        "en": "Balance Sheet Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/BalanceSheet",
+      "description": {
+        "fa": "بیلنس شیت",
+        "en": "Balance Sheet Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "بیلنس شیت",
+          "ترازنامه"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_trial_balance_report",
+      "display_name": {
+        "fa": "تراز آزمایشی",
+        "en": "Trial Balance Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/TrialBalance",
+      "description": {
+        "fa": "تراز آزمایشی",
+        "en": "Trial Balance Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "trial balance",
+          "تراز آزمایشی"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_general_ledger_report",
+      "display_name": {
+        "fa": "دفتر کل",
+        "en": "General Ledger Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralDetailReportQueryRq",
+      "REST_endpoint": "GET /reports/GeneralLedger",
+      "description": {
+        "fa": "دفتر کل",
+        "en": "General Ledger Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "دفتر کل",
+          "general ledger"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_open_invoices_report",
+      "display_name": {
+        "fa": "فاکتورهای باز",
+        "en": "Open Invoices Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralDetailReportQueryRq",
+      "REST_endpoint": "GET /reports/AgedReceivables/OpenInvoices",
+      "description": {
+        "fa": "فاکتورهای باز",
+        "en": "Open Invoices Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "فاکتورهای باز",
+          "فاکتور پرداخت نشده"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_unpaid_bills_report",
+      "display_name": {
+        "fa": "بیل‌های پرداخت‌نشده",
+        "en": "Unpaid Bills Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralDetailReportQueryRq",
+      "REST_endpoint": "GET /reports/AgedPayables/UnpaidBills",
+      "description": {
+        "fa": "بیل‌های پرداخت‌نشده",
+        "en": "Unpaid Bills Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "بیل پرداخت نشده",
+          "بل پرداخت نشده"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_sales_by_customer_report",
+      "display_name": {
+        "fa": "فروش بر اساس مشتری",
+        "en": "Sales by Customer Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/CustomerSales",
+      "description": {
+        "fa": "فروش بر اساس مشتری",
+        "en": "Sales by Customer Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "فروش مشتری",
+          "sales by customer"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_sales_by_item_report",
+      "display_name": {
+        "fa": "فروش بر اساس کالا",
+        "en": "Sales by Item Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/ItemSales",
+      "description": {
+        "fa": "فروش بر اساس کالا",
+        "en": "Sales by Item Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "فروش کالا",
+          "sales by item"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_sales_by_rep_report",
+      "display_name": {
+        "fa": "فروش بر اساس نماینده",
+        "en": "Sales by Rep Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/SalesByRep",
+      "description": {
+        "fa": "فروش بر اساس نماینده",
+        "en": "Sales by Rep Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "فروش نماینده"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_customer_balance_report",
+      "display_name": {
+        "fa": "مانده مشتریان",
+        "en": "Customer Balance Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/CustomerBalance",
+      "description": {
+        "fa": "مانده مشتریان",
+        "en": "Customer Balance Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "مانده مشتری",
+          "بدهی مشتریان"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_vendor_balance_report",
+      "display_name": {
+        "fa": "مانده فروشندگان",
+        "en": "Vendor Balance Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/VendorBalance",
+      "description": {
+        "fa": "مانده فروشندگان",
+        "en": "Vendor Balance Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "مانده فروشنده",
+          "بدهی فروشنده"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_inventory_valuation_report",
+      "display_name": {
+        "fa": "ارزش‌گذاری انبار",
+        "en": "Inventory Valuation Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/InventoryValuationSummary",
+      "description": {
+        "fa": "ارزش‌گذاری انبار",
+        "en": "Inventory Valuation Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "ارزش انبار",
+          "inventory valuation"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_inventory_stock_status_report",
+      "display_name": {
+        "fa": "وضعیت موجودی انبار",
+        "en": "Inventory Stock Status Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/InventoryStockStatus",
+      "description": {
+        "fa": "وضعیت موجودی انبار",
+        "en": "Inventory Stock Status Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "وضعیت موجودی",
+          "کمبود موجودی"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_cash_flow_report",
+      "display_name": {
+        "fa": "گزارش جریان نقدی",
+        "en": "Cash Flow Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralSummaryReportQueryRq",
+      "REST_endpoint": "GET /reports/CashFlow",
+      "description": {
+        "fa": "گزارش جریان نقدی",
+        "en": "Cash Flow Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "جریان نقدی",
+          "cash flow"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_transaction_list_report",
+      "display_name": {
+        "fa": "لیست تراکنش‌ها",
+        "en": "Transaction List Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralDetailReportQueryRq",
+      "REST_endpoint": "GET /reports/TransactionList",
+      "description": {
+        "fa": "لیست تراکنش‌ها",
+        "en": "Transaction List Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "لیست تراکنش",
+          "transaction list"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_audit_trail_report",
+      "display_name": {
+        "fa": "گزارش Audit Trail",
+        "en": "Audit Trail Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "GeneralDetailReportQueryRq",
+      "REST_endpoint": "GET /reports/AuditTrail",
+      "description": {
+        "fa": "گزارش Audit Trail",
+        "en": "Audit Trail Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "audit trail",
+          "ردیابی تغییرات"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_payroll_summary_report",
+      "display_name": {
+        "fa": "خلاصه Payroll",
+        "en": "Payroll Summary Report"
+      },
+      "category": "Report",
+      "operation_type": "read",
+      "platform_availability": "desktop_only",
+      "qbxml_endpoint": "PayrollSummaryReportQueryRq",
+      "REST_endpoint": null,
+      "description": {
+        "fa": "خلاصه Payroll",
+        "en": "Payroll Summary Report"
+      },
+      "typical_filters": [
+        "from_date",
+        "to_date",
+        "ReportBasis",
+        "SummarizeColumnsBy",
+        "AccountFilter",
+        "EntityFilter"
+      ],
+      "aliases": {
+        "fa": [
+          "payroll",
+          "حقوق و معاش"
+        ],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_cdc_read",
+      "display_name": {
+        "fa": "خواندن تغییرات اخیر CDC",
+        "en": "Change Data Capture"
+      },
+      "category": "Sync/CDC",
+      "operation_type": "read",
+      "platform_availability": "online_only",
+      "qbxml_endpoint": null,
+      "REST_endpoint": "GET /cdc",
+      "description": {
+        "fa": [
+          "تغییرات اخیر",
+          "sync",
+          "cdc"
+        ],
+        "en": "Change Data Capture"
+      },
+      "typical_filters": [
+        "ActiveStatus",
+        "NameFilter",
+        "DateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_attachments_read",
+      "display_name": {
+        "fa": "خواندن پیوست‌ها",
+        "en": "Read Attachments"
+      },
+      "category": "Attachment",
+      "operation_type": "read",
+      "platform_availability": "online_only",
+      "qbxml_endpoint": null,
+      "REST_endpoint": "query Attachable",
+      "description": {
+        "fa": [
+          "پیوست‌ها",
+          "attachments"
+        ],
+        "en": "Read Attachments"
+      },
+      "typical_filters": [
+        "ActiveStatus",
+        "NameFilter",
+        "DateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_tax_codes_read",
+      "display_name": {
+        "fa": "لیست کدهای مالیات",
+        "en": "Read Tax Codes"
+      },
+      "category": "List Query",
+      "operation_type": "read",
+      "platform_availability": "both",
+      "qbxml_endpoint": "SalesTaxCodeQueryRq",
+      "REST_endpoint": "query TaxCode",
+      "description": {
+        "fa": [
+          "کد مالیات",
+          "tax code"
+        ],
+        "en": "Read Tax Codes"
+      },
+      "typical_filters": [
+        "ActiveStatus",
+        "NameFilter",
+        "DateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    },
+    {
+      "tool_id": "qb_budgets_read",
+      "display_name": {
+        "fa": "خواندن Budgetها",
+        "en": "Read Budgets"
+      },
+      "category": "Other",
+      "operation_type": "read",
+      "platform_availability": "online_only",
+      "qbxml_endpoint": null,
+      "REST_endpoint": "query Budget",
+      "description": {
+        "fa": [
+          "بودجه",
+          "budget"
+        ],
+        "en": "Read Budgets"
+      },
+      "typical_filters": [
+        "ActiveStatus",
+        "NameFilter",
+        "DateRangeFilter"
+      ],
+      "aliases": {
+        "fa": [],
+        "en": []
+      },
+      "implemented": false,
+      "strictly_read_only": true,
+      "safety_level": "safe_read_only"
+    }
+  ]
+}

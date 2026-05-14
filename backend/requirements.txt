@@ -1,0 +1,19 @@
+fastapi
+uvicorn
+requests
+pydantic
+duckdb
+pandas
+openpyxl
+python-multipart
+pywin32
+xlwings
+xlsxwriter
+rapidfuzz
+hazm
+pytest
+# Optional NLU / semantic packages:
+# numpy
+# scikit-learn
+# sentence-transformers
+# setfit
